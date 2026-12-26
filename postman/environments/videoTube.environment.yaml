@@ -1,0 +1,4 @@
+name: videoTube
+values:
+  - key: server
+    value: ''
