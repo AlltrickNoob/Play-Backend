@@ -126,3 +126,5 @@ dist
 #postman
 .postman
 postman
+.yaml
+.request.yaml
