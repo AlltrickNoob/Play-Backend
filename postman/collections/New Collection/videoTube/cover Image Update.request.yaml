@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: "{{server}}/users/cover-image/6b326526f3d132707acda7ce"
+method: PATCH
+body:
+  type: formdata
+  content:
+    - type: file
+      key: coverImage
+      src:
+        - /C:/Users/Abdullah/OneDrive/Pictures/Screenshots/Screenshot 2026-12-26 185637.png
+      description: ""
+      disabled: false
+order: 4000

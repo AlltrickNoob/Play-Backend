@@ -21,5 +21,21 @@ const uploadOnCloudinary = async (localFilePath) => {
         return null;
     }
 }
+ 
+const deleteFromCloudinary = async(imageUrl) => {
+    try {
+        if(!imageUrl) return null;
 
-export { uploadOnCloudinary }
+        const parts = imageUrl.split("/");
+        const fileNameWithExt = parts.pop();
+        const publicId = fileNameWithExt.split(".")[0];
+
+        const response = await cloudinary.uploader.destroy(publicId);
+        return response;
+    } catch (error) {
+        console.log("Error while deleting from cloudinary: ", error)
+        return null;
+    }
+}
+
+export { uploadOnCloudinary, deleteFromCloudinary }

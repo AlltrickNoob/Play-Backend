@@ -1,12 +1,17 @@
 $kind: http-request
 description: ""
-url: "{{server}}/users/login"
+url: "{{server}}/users/login?kashu"
 method: POST
+queryParams:
+  - key: kashu
+    value: null
+    disabled: false
+    description: ""
 body:
   type: json
   content: "{\r
 
-    \   \"username\": \"abdu\",\r
+    \   \"username\": \"Yasir\",\r
 
     \   \"password\": \"123654\"\r
 

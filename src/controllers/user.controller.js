@@ -1,10 +1,9 @@
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from '../utils/ApiError.js';
 import { User } from '../models/user.model.js';
-import { uploadOnCloudinary } from '../utils/cloudinary.js';
+import { deleteFromCloudinary, uploadOnCloudinary } from '../utils/cloudinary.js';
 import { ApiResponse } from '../utils/ApiResponse.js';
 import jwt from 'jsonwebtoken' 
-// import jwt from "jsonwebtoken"
 // import mongoose from "mongoose";
 
 const generateAccessAndRefreshTokens = async (userId) => {
@@ -213,7 +212,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
         return res
         .status(200)
         .cookie("accessToken", accessToken, options)
-        .cookie("refreshToken", refreshToken, options)
+        .cookie("refreshToken", newRefreshToken, options)
         .json(
             new ApiResponse(
                 200,
@@ -311,6 +310,8 @@ const updateUserCoverImage = asyncHandler(async (req, res) => {
         throw new ApiError(400, "Cover Image file is missing")
     }
 
+    const oldCoverImageUrl = req.user?.coverImage;
+
     const coverImage = await uploadOnCloudinary(coverImageLocalPath)
     if(!coverImage.url) {
         throw new ApiError(400, "Error while uploading on cover image")
@@ -321,10 +322,14 @@ const updateUserCoverImage = asyncHandler(async (req, res) => {
         {
             $set: {
                 coverImage: coverImage.url
-            }
+            },
         },
         {new: true}
     ).select("-password")
+
+    if (oldCoverImageUrl){
+        await deleteFromCloudinary(oldCoverImageUrl);
+    }
 
     return res
     .status(200)
