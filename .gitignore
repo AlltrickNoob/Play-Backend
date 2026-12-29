@@ -126,5 +126,9 @@ dist
 #postman
 .postman
 postman
+<<<<<<< HEAD
 .yaml
 .request.yaml
+=======
+postman/collections/New Collection/videoTube/DeleteTweet.request.yaml
+>>>>>>> 57dc20b (update .gitignore to include postman directory and specific DeleteTweet request file)
