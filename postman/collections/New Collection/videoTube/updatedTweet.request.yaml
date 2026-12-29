@@ -1,8 +1,0 @@
-$kind: http-request
-description: ""
-url: "{{server}}/tweets/6b33a0cc499e4705bf158d76"
-method: PATCH
-body:
-  type: json
-  content: "{\r\n    \"content\": \"4th\"\r\n}"
-order: 8000

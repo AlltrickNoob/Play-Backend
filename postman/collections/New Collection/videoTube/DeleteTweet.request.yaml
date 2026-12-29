@@ -1,5 +1,0 @@
-$kind: http-request
-description: ""
-url: "{{server}}/tweets/6b3384c66f529527f7020f7d"
-method: DELETE
-order: 9000

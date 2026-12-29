@@ -1,5 +1,0 @@
-$kind: http-request
-description: ""
-url: "{{server}}/users/current-user"
-method: GET
-order: 5000
