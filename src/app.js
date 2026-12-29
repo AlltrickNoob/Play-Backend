@@ -16,8 +16,10 @@ app.use(cookieParser())
 
 // router declaration
 import userRouter from './routes/user.router.js'
+import tweetRouter from './routes/tweet.router.js'
 
 app.use('/api/v1/users', userRouter)
+app.use('/api/v1/tweets', tweetRouter)
 
 // http://localhost:8000/api/v1/users/register   // demo url
 

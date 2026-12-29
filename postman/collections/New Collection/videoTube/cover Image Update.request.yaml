@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: "{{server}}/users/cover-image/6b326526f3d132707acda7ce"
+url: "{{server}}/users/cover-image/"
 method: PATCH
 body:
   type: formdata
@@ -8,7 +8,7 @@ body:
     - type: file
       key: coverImage
       src:
-        - /C:/Users/Abdullah/OneDrive/Pictures/Screenshots/Screenshot 2026-12-26 185637.png
+        - /C:/Users/Abdullah/OneDrive/Pictures/Screenshots/Screenshot 2026-11-24 122952.png
       description: ""
       disabled: false
 order: 4000

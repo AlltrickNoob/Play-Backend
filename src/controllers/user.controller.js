@@ -248,7 +248,11 @@ const changeCurrentPassword = asyncHandler(async (req, res) => {
 const getCurrentUser = asyncHandler(async (req, res) => {
     return res
     .status(200)
-    .json(200, req.user, "User fetched successfully")
+    .json(
+        new ApiResponse(
+            200, req.user, "User fetched successfully"
+        )
+    )
 })
 
 const updateAccountDetails = asyncHandler(async (req, res) => {
@@ -280,6 +284,7 @@ const updateUserAvatar = asyncHandler(async (req, res) => {
     if(!avatarLocalPath) {
         throw new ApiError(400, "Avatar file is missing")
     }
+    const oldAvatar = req.user?.avatar;
 
     const avatar = await uploadOnCloudinary(avatarLocalPath)
 
@@ -296,6 +301,10 @@ const updateUserAvatar = asyncHandler(async (req, res) => {
         },
         {new: true}
     ).select("-password")
+
+     if (oldAvatar){
+        await deleteFromCloudinary(oldAvatar);
+    }
 
     return res
     .status(200)

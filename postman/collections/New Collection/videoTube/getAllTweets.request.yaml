@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: "{{server}}/tweets/user/6b33732c72577442a0c9f288"
+method: GET
+order: 7000
