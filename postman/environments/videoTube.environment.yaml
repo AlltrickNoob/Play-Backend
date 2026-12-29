@@ -2,3 +2,5 @@ name: videoTube
 values:
   - key: server
     value: ''
+  - key: server2
+    value: ''
