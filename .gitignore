@@ -126,6 +126,9 @@ dist
 #postman
 .postman
 postman
+.request.yaml
+.yaml
+postman
 <<<<<<< HEAD
 .yaml
 .request.yaml
