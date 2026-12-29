@@ -81,7 +81,7 @@ const registerUser = asyncHandler(async (req, res) => {
     )
 
     if(!createdUser) {
-        throw new ApiError(500, "Something went wrong while registering the user")
+        throw new ApiError(501, "Something went wrong while registering the user")
     }
 
     return res.status(201).json(
